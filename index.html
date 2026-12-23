@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NEXORA PAY — демо-платформа</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside>
+  <div class="logo"><i>N</i><span>NEXORA PAY</span></div>
+  <nav>
+    <a href="#dashboard"><b>◈</b>Главная</a>
+    <a href="#transactions"><b>⇄</b>Транзакции</a>
+    <a href="#payments"><b>＋</b>Платежи</a>
+    <a href="#analytics"><b>▥</b>Аналитика</a>
+    <a href="#settings"><b>⚙</b>Настройки</a>
+  </nav>
+</aside>
+<main>
+  <header><h1 id="title"></h1><span class="badge pending">Sandbox · деньги не списываются</span></header>
+
+  <section id="dashboard">
+    <div class="hero card">
+      <small>Общий баланс (тестовый)</small><strong id="balance"></strong>
+      <div><a class="btn" href="#payments">Создать платёж</a> <button data-act="random">Добавить тестовую транзакцию</button></div>
+    </div>
+    <div class="stats" id="dashStats"></div>
+    <div class="card"><h2>Оборот за 14 дней, USD</h2><div class="chart" id="dashChart"></div></div>
+    <div class="card"><h2>Последние транзакции</h2><div class="scroll" id="recent"></div></div>
+  </section>
+
+  <section id="transactions">
+    <div class="filters">
+      <input id="q" type="search" placeholder="Поиск по ID или клиенту" aria-label="Поиск">
+      <select id="fs" aria-label="Статус"><option value="">Все статусы</option><option value="success">Успешно</option><option value="pending">В обработке</option><option value="failed">Отклонено</option></select>
+      <select id="fc" aria-label="Валюта"><option value="">Все валюты</option></select>
+      <button data-act="random">Добавить тестовую</button>
+    </div>
+    <div class="card scroll" id="list"></div>
+  </section>
+
+  <section id="payments">
+    <form class="card" id="payForm">
+      <h2>Тестовый платёж</h2>
+      <label>Сумма<input name="amount" type="number" min="0.01" max="1000000" step="0.01" inputmode="decimal" required></label>
+      <label>Валюта<select name="currency" id="payCur"></select></label>
+      <label>Клиент (вымышленный)<input name="customer" maxlength="40" required placeholder="Demo Store"></label>
+      <label>Сценарий<select name="status"><option value="random">Случайный</option><option value="success">Успешный</option><option value="pending">В обработке</option><option value="failed">Отклонённый</option></select></label>
+      <button class="btn">Создать платёж</button>
+    </form>
+    <div class="card" id="result" aria-live="polite">Результат тестового платежа появится здесь.</div>
+  </section>
+
+  <section id="analytics">
+    <div class="filters">
+      <label>С<input type="date" id="from"></label><label>По<input type="date" id="to"></label>
+      <button data-act="period">Последние 30 дней</button>
+    </div>
+    <div class="stats" id="anStats"></div>
+    <div class="card"><h2>Оборот по дням, USD</h2><div class="chart" id="anChart"></div></div>
+    <div class="card"><h2>Статусы платежей</h2><div id="split"></div></div>
+  </section>
+
+  <section id="settings">
+    <form class="card" id="setForm">
+      <h2>Профиль и уведомления</h2>
+      <label>Имя<input name="name" required></label>
+      <label>Email<input name="email" type="email" required></label>
+      <label>Название компании<input name="company" required></label>
+      <label class="check"><input type="checkbox" name="nOk">Уведомлять об успешных платежах</label>
+      <label class="check"><input type="checkbox" name="nFail">Уведомлять об отклонённых платежах</label>
+      <button class="btn">Сохранить настройки</button>
+    </form>
+    <div class="card">
+      <h2>API (демонстрация)</h2>
+      <p>Ключ ненастоящий и никуда не отправляется.</p>
+      <input id="key" type="password" readonly aria-label="Демо-ключ">
+      <p><button data-act="show">Показать / скрыть</button> <button data-act="copy">Копировать</button> <button data-act="regen">Новый ключ</button></p>
+      <p><button data-act="reset">Сбросить демо-данные</button></p>
+    </div>
+  </section>
+</main>
+<dialog id="modal"><div id="modalBody"></div><button data-act="close">Закрыть</button></dialog>
+<div id="toasts" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
