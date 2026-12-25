@@ -437,3 +437,23 @@ input[type=date]{-webkit-appearance:none;appearance:none;min-height:46px;max-wid
     font-size: 22px;
   }
 }
+
+
+/* Compact balance cards — final sizing */
+.love-page-card .balance-cards { gap: 14px; }
+.balance-info-card {
+  min-height: 146px;
+  padding: 22px 22px;
+  border-radius: 21px;
+}
+.balance-info-label { margin-bottom: 19px; font-size: clamp(18px, 2.7vw, 23px); }
+.balance-info-value { font-size: clamp(30px, 4.2vw, 38px); }
+.balance-info-equivalent { margin-top: 9px; font-size: clamp(17px, 2.4vw, 20px); }
+.love-page-card .balance-cards .payment-option { min-height: 70px; }
+@media (min-width: 701px) {
+  .balance-info-card { min-height: 158px; padding: 24px 30px; }
+  .balance-info-label { margin-bottom: 20px; }
+  .balance-info-value { font-size: 42px; }
+  .balance-info-equivalent { font-size: 22px; }
+  .love-page-card .balance-cards .payment-option { min-height: 76px; }
+}
