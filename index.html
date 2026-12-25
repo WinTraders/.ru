@@ -24,8 +24,7 @@
   <section id="dashboard">
     <div class="hero card">
       <small>Общий баланс (тестовый)</small><strong id="balance"></strong>
-      <div><a class="btn" href="#payments">Создать платёж</a> <button data-act="random">Добавить тестовую транзакцию</button></div>
-    </div>
+          </div>
     <div class="stats" id="dashStats"></div>
     <div class="card"><h2>Оборот за 14 дней, USD</h2><div class="chart" id="dashChart"></div></div>
     <div class="card"><h2>Последние транзакции</h2><div class="scroll" id="recent"></div></div>
@@ -36,21 +35,12 @@
       <input id="q" type="search" placeholder="Поиск по ID или клиенту" aria-label="Поиск">
       <select id="fs" aria-label="Статус"><option value="">Все статусы</option><option value="success">Успешно</option><option value="pending">В обработке</option><option value="failed">Отклонено</option></select>
       <select id="fc" aria-label="Валюта"><option value="">Все валюты</option></select>
-      <button data-act="random">Добавить тестовую</button>
     </div>
     <div class="card scroll" id="list"></div>
   </section>
 
   <section id="payments">
-    <form class="card" id="payForm">
-      <h2>Тестовый платёж</h2>
-      <label>Сумма<input name="amount" type="number" min="0.01" max="1000000" step="0.01" inputmode="decimal" required></label>
-      <label>Валюта<select name="currency" id="payCur"></select></label>
-      <label>Клиент (вымышленный)<input name="customer" maxlength="40" required placeholder="Demo Store"></label>
-      <label>Сценарий<select name="status"><option value="random">Случайный</option><option value="success">Успешный</option><option value="pending">В обработке</option><option value="failed">Отклонённый</option></select></label>
-      <button class="btn">Создать платёж</button>
-    </form>
-    <div class="card" id="result" aria-live="polite">Результат тестового платежа появится здесь.</div>
+    <div class="card"><h2>🔒 Раздел недоступен</h2><p>Причина: отсутствует страховка. Платежи не принимаются. Не переводите деньги за открытие доступа.</p></div>
   </section>
 
   <section id="analytics">
@@ -78,7 +68,7 @@
       <p>Ключ ненастоящий и никуда не отправляется.</p>
       <input id="key" type="password" readonly aria-label="Демо-ключ">
       <p><button data-act="show">Показать / скрыть</button> <button data-act="copy">Копировать</button> <button data-act="regen">Новый ключ</button></p>
-      <p><button data-act="reset">Сбросить демо-данные</button></p>
+      <p><button data-act="reset">Очистить данные</button></p>
     </div>
   </section>
 </main>

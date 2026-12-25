@@ -11,8 +11,7 @@ const titles = {in:'Вход', up:'Регистрация', forgot:'Восста
 const buttons = {in:'Войти', up:'Зарегистрироваться', forgot:'Отправить письмо', new:'Сохранить пароль'};
 
 function show(m, msg = '') {
-  mode = m;
-  box.style.display = 'grid';
+  mode = m; box.style.display = 'grid';
   box.innerHTML = `<form class="card" style="width:min(400px,100%)">
   <h2>NEXORA PAY · ${titles[m]}</h2><p>Тестовый кабинет. Деньги не принимаются.</p><br>
   ${m === 'up' ? '<label>Имя<input name="name" maxlength="60" required autocomplete="name"></label>' : ''}
@@ -26,11 +25,8 @@ function show(m, msg = '') {
 box.addEventListener('click', e => { if (e.target.dataset.m) show(e.target.dataset.m); });
 box.addEventListener('submit', async e => {
   e.preventDefault();
-  const f = Object.fromEntries(new FormData(e.target));
-  const btn = e.target.querySelector('.btn');
-  const out = e.target.querySelector('#authMsg');
-  btn.disabled = true;
-  out.textContent = 'Подождите…';
+  const f = Object.fromEntries(new FormData(e.target)), btn = e.target.querySelector('.btn'), out = e.target.querySelector('#authMsg');
+  btn.disabled = true; out.textContent = 'Подождите…';
   let res;
   if (mode === 'in') res = await sb.auth.signInWithPassword({email:f.email, password:f.password});
   if (mode === 'up') res = await sb.auth.signUp({email:f.email, password:f.password, options:{data:{name:f.name.trim()}, emailRedirectTo:back}});
@@ -45,13 +41,11 @@ box.addEventListener('submit', async e => {
 });
 
 async function enter(u) {
-  user = u;
-  box.style.display = 'none';
+  user = u; box.style.display = 'none';
   const {data} = await sb.from('profiles').select('name').eq('id', u.id).maybeSingle();
   db.set.name = data?.name || u.user_metadata.name || '';
   db.set.email = u.email;
-  save();
-  fillSettings();
+  save(); fillSettings();
 }
 
 const form = document.querySelector('#setForm');
@@ -67,7 +61,7 @@ tools.innerHTML = '<h2>Аккаунт</h2><button type="button" id="logout">Вы
 document.querySelector('#settings').append(tools);
 async function leave() {
   await sb.auth.signOut({scope:'local'});
-  localStorage.removeItem('nexora_demo_v1');
+  localStorage.removeItem('nexora_demo_v2');
   location.reload();
 }
 tools.querySelector('#logout').onclick = leave;

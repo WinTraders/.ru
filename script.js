@@ -1,5 +1,5 @@
 'use strict';
-const KEY='nexora_demo_v1', DAY=864e5;
+const KEY='nexora_demo_v2', DAY=864e5;
 const RATES={USD:1,EUR:1.08,GBP:1.27,KZT:0.0021,RUB:0.011}; // условные демо-курсы
 const NAMES={success:'Успешно',pending:'В обработке',failed:'Отклонено'};
 const CLIENTS=['Orbit Games','Lumen Store','Kite Travel','Nova Courses','Pixel Market','Atlas Hosting'];
@@ -18,8 +18,8 @@ function makeTx(o={}){
     amount:Math.round((20+Math.random()*900)/RATES[currency]*100)/100,...o};
 }
 function fresh(){
-  return {tx:Array.from({length:90},()=>makeTx({date:Date.now()-Math.random()*30*DAY})).sort((a,b)=>b.date-a.date),
-    set:{name:'Алекс Морган',email:'demo@example.com',company:'Demo Company',nOk:true,nFail:true},key:uid('demo_key_')};
+  return {tx:[],
+    set:{name:'',email:'',company:'NEXORA PAY',nOk:true,nFail:true},key:uid('demo_key_')};
 }
 let db;
 try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){}
@@ -40,12 +40,12 @@ const badge=s=>`<span class="badge ${s}">${NAMES[s]}</span>`;
 const when=d=>new Date(d).toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short'});
 const table=list=>list.length?`<table><thead><tr><th>ID</th><th>Сумма</th><th>Валюта</th><th>Статус</th><th>Дата</th><th></th></tr></thead><tbody>${list.map(t=>
   `<tr data-id="${esc(t.id)}"><td>${esc(t.id.slice(0,13))}…</td><td>${money(t.amount,t.currency)}</td><td>${esc(t.currency)}</td><td>${badge(t.status)}</td><td>${when(t.date)}</td><td><button>Подробнее</button></td></tr>`).join('')}</tbody></table>`
-  :'<p>Ничего не найдено. Измените фильтры или добавьте тестовую транзакцию.</p>';
+  :'<p>Транзакций пока нет.</p>';
 
 function stats(list){
   const ok=list.filter(t=>t.status==='success');
   return {ok,turnover:ok.reduce((s,t)=>s+usd(t),0),fail:list.filter(t=>t.status==='failed').length,
-    rate:list.length?(ok.length/list.length*100).toFixed(1)+'%':'—'};
+    rate:list.length?(ok.length/list.length*100).toFixed(1)+'%':'0%'};
 }
 const cards=a=>a.map(([l,v])=>`<div><span>${l}</span><b>${v}</b></div>`).join('');
 function chart(el,list,from,to){
@@ -85,14 +85,13 @@ function details(id){
 }
 const period=()=>{$('#from').value=iso(Date.now()-29*DAY);$('#to').value=iso(Date.now());renderAnalytics()};
 const actions={
-  random:()=>addTx(makeTx()),
   period,
   close:()=>$('#modal').close(),
   show:()=>{const k=$('#key');k.type=k.type==='password'?'text':'password'},
   copy:async()=>{try{await navigator.clipboard.writeText(db.key);toast('Демо-ключ скопирован')}catch(e){$('#key').type='text';$('#key').select();toast('Выделено — скопируйте вручную')}},
   regen:()=>{db.key=uid('demo_key_');save();$('#key').value=db.key;toast('Новый демо-ключ создан')},
-  reset:()=>open('<h2>Сбросить демо-данные?</h2><p>Ваши тестовые транзакции и настройки будут заменены начальными.</p><p><button data-act="doReset">Да, сбросить</button></p>'),
-  doReset:()=>{db=fresh();save();fillSettings();render();$('#modal').close();toast('Демо-данные сброшены')}
+  reset:()=>open('<h2>Сбросить демо-данные?</h2><p>Транзакции и настройки в этом браузере будут очищены.</p><p><button data-act="doReset">Да, сбросить</button></p>'),
+  doReset:()=>{db=fresh();save();fillSettings();render();$('#modal').close();toast('Данные очищены')}
 };
 document.addEventListener('click',e=>{
   const a=e.target.closest('[data-act]'),row=e.target.closest('tr[data-id]');
@@ -101,15 +100,6 @@ document.addEventListener('click',e=>{
   else if(e.target.dataset.tip)toast(e.target.dataset.tip);
 });
 
-$('#payForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  const f=Object.fromEntries(new FormData(e.target)),amount=Math.round(f.amount*100)/100;
-  if(!(amount>0)||!f.customer.trim())return toast('Укажите сумму и клиента');
-  const t=makeTx({amount,currency:f.currency,customer:f.customer.trim(),status:f.status==='random'?randStatus():f.status});
-  addTx(t);
-  $('#result').innerHTML=`<h2>Результат (тест)</h2><p>${badge(t.status)}</p><dl><dt>ID</dt><dd>${t.id}</dd><dt>Сумма</dt><dd>${money(t.amount,t.currency)}</dd><dt>Клиент</dt><dd>${esc(t.customer)}</dd></dl><p>Деньги не списывались.</p><a class="btn" href="#transactions">Открыть транзакции</a>`;
-  e.target.reset();
-});
 function fillSettings(){
   for(const el of $('#setForm').elements){
     if(!el.name)continue;
@@ -132,7 +122,7 @@ function route(){
   $('#title').textContent=id==='dashboard'?db.set.company:document.querySelector(`nav a[href="#${id}"]`).lastChild.textContent;
   scrollTo(0,0);
 }
-for(const c of Object.keys(RATES)){$('#fc').add(new Option(c));$('#payCur').add(new Option(c))}
+for(const c of Object.keys(RATES)){$('#fc').add(new Option(c))}
 ['q','fs','fc'].forEach(i=>$('#'+i).addEventListener('input',renderList));
 ['from','to'].forEach(i=>$('#'+i).addEventListener('change',renderAnalytics));
 addEventListener('hashchange',route);
