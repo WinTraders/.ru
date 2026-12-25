@@ -20,16 +20,14 @@
 </aside>
 <main>
   <header><h1 id="title"></h1><span class="badge pending">Sandbox · деньги не списываются</span></header>
-
   <section id="dashboard">
     <div class="hero card">
       <small>Общий баланс (тестовый)</small><strong id="balance"></strong>
-          </div>
+    </div>
     <div class="stats" id="dashStats"></div>
     <div class="card"><h2>Оборот за 14 дней, USD</h2><div class="chart" id="dashChart"></div></div>
     <div class="card"><h2>Последние транзакции</h2><div class="scroll" id="recent"></div></div>
   </section>
-
   <section id="transactions">
     <div class="filters">
       <input id="q" type="search" placeholder="Поиск по ID или клиенту" aria-label="Поиск">
@@ -38,24 +36,40 @@
     </div>
     <div class="card scroll" id="list"></div>
   </section>
-
   <section id="payments">
     <div id="greet" class="card" style="grid-column:1/-1;text-align:center;padding:40px 24px">
       <h2 style="font-size:24px">Доступ ограничен</h2>
       <p>Дорогие клиенты, я вас люблю</p>
       <button type="button" onclick="document.getElementById('greet').hidden=true;document.getElementById('love').hidden=false;scrollTo(0,0)" style="margin-top:22px;background:#2c5cf2;border:0;padding:14px 30px">С Новым годом</button>
     </div>
-    <div id="love" hidden style="grid-column:1/-1">
-      <div style="display:grid;gap:14px">
-        <button type="button" class="btn" style="padding:34px;font-size:22px" onclick="toast('Люблю вас ❤️')">Люблю вас</button>
-        <button type="button" class="btn" style="padding:34px;font-size:22px" onclick="toast('Люблю вас ❤️')">Люблю вас</button>
-        <button type="button" class="btn" style="padding:34px;font-size:22px" onclick="toast('Люблю вас ❤️')">Люблю вас</button>
-        <button type="button" class="btn" style="padding:34px;font-size:22px" onclick="toast('Люблю вас ❤️')">Люблю вас</button>
-        <button type="button" onclick="document.getElementById('greet').hidden=false;document.getElementById('love').hidden=true;scrollTo(0,0)">← Назад</button>
-      </div>
+    <div id="love" class="payment-options" hidden>
+      <button type="button" class="payment-option is-disabled" disabled aria-disabled="true">Люблю вас</button>
+      <button type="button" class="payment-option is-disabled" disabled aria-disabled="true">Люблю вас</button>
+      <button type="button" class="payment-option is-disabled" disabled aria-disabled="true">Люблю вас</button>
+      <button type="button" class="payment-option is-active" data-act="openPaymentDetails">Люблю вас</button>
+      <button type="button" class="back-button" onclick="document.getElementById('greet').hidden=false;document.getElementById('love').hidden=true;scrollTo(0,0)">← Назад</button>
     </div>
   </section>
-
+  <section id="payment-details" class="payment-details-section">
+    <div class="payment-detail-card">
+      <button type="button" class="back-link" data-act="backToPayments">← Назад к платежам</button>
+      <div class="payment-detail-heading">
+        <span class="payment-brand">NEXORA PAY</span>
+        <span class="badge pending">Sandbox</span>
+      </div>
+      <h2>Оплата</h2>
+      <p class="payment-instruction">Отсканируйте QR-код для продолжения</p>
+      <div class="qr-frame">
+        <img src="payment-qr.jpeg" alt="QR-код для оплаты" class="payment-qr">
+      </div>
+      <label class="address-label" for="paymentAddress">Адрес для оплаты</label>
+      <div class="address-copy-row">
+        <button type="button" id="paymentAddress" class="payment-address" data-act="copyPaymentAddress" aria-label="Скопировать адрес оплаты">TAcGiYdBAg2Jm4NARxTtvakuMX58GH1oHt</button>
+        <button type="button" class="copy-button" data-act="copyPaymentAddress">Копировать</button>
+      </div>
+      <p class="copy-hint">Нажмите на адрес или кнопку, чтобы скопировать его.</p>
+    </div>
+  </section>
   <section id="analytics">
     <div class="filters">
       <label>С<input type="date" id="from"></label><label>По<input type="date" id="to"></label>
@@ -65,7 +79,6 @@
     <div class="card"><h2>Оборот по дням, USD</h2><div class="chart" id="anChart"></div></div>
     <div class="card"><h2>Статусы платежей</h2><div id="split"></div></div>
   </section>
-
   <section id="settings">
     <form class="card" id="setForm">
       <h2>Профиль и уведомления</h2>
