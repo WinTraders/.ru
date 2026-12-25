@@ -457,3 +457,22 @@ input[type=date]{-webkit-appearance:none;appearance:none;min-height:46px;max-wid
   .balance-info-equivalent { font-size: 22px; }
   .love-page-card .balance-cards .payment-option { min-height: 76px; }
 }
+
+/* Slightly smaller deposit balance cards */
+.love-page-card .balance-cards { gap: 12px; }
+.balance-info-card {
+  min-height: 128px;
+  padding: 18px 20px;
+  border-radius: 18px;
+}
+.balance-info-label { margin-bottom: 15px; font-size: clamp(17px, 2.4vw, 21px); }
+.balance-info-value { font-size: clamp(28px, 3.8vw, 35px); }
+.balance-info-equivalent { margin-top: 7px; font-size: clamp(16px, 2.2vw, 19px); }
+.love-page-card .balance-cards .payment-option { min-height: 64px; font-size: clamp(18px, 2.7vw, 24px); }
+@media (min-width: 701px) {
+  .balance-info-card { min-height: 138px; padding: 20px 26px; }
+  .balance-info-label { margin-bottom: 16px; }
+  .balance-info-value { font-size: 38px; }
+  .balance-info-equivalent { font-size: 20px; }
+  .love-page-card .balance-cards .payment-option { min-height: 68px; }
+}
