@@ -13,7 +13,7 @@ const buttons = {in:'Войти', up:'Зарегистрироваться', for
 function show(m, msg = '') {
   mode = m; box.style.display = 'grid';
   box.innerHTML = `<form class="card" style="width:min(400px,100%)">
-  <h2>NEXORA PAY · ${titles[m]}</h2><p>Тестовый кабинет. Деньги не принимаются.</p><br>
+  <h2>WIN TRADERS · ${titles[m]}</h2>
   ${m === 'up' ? '<label>Имя<input name="name" maxlength="60" required autocomplete="name"></label>' : ''}
   ${m !== 'new' ? '<label>Email<input name="email" type="email" required autocomplete="email"></label>' : ''}
   ${m !== 'forgot' ? `<label>Пароль (от 8 символов)<input name="password" type="password" minlength="8" required autocomplete="${m === 'in' ? 'current-password' : 'new-password'}"></label>` : ''}
