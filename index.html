@@ -164,11 +164,25 @@
   <section id="love-page" class="love-page-section">
     <div class="love-page-card">
       <h2>1Win Traders🐉</h2>
-      <div class="payment-options">
-        <button type="button" class="payment-option is-disabled" disabled aria-disabled="true">Люблю вас</button>
-        <button type="button" class="payment-option is-disabled" disabled aria-disabled="true">Люблю вас</button>
-        <button type="button" class="payment-option is-disabled" disabled aria-disabled="true">Люблю вас</button>
-        <button type="button" class="payment-option is-active" data-act="openPaymentDetails">Люблю вас</button>
+      <div class="payment-options balance-cards">
+        <article class="balance-info-card">
+          <p class="balance-info-label">Общий баланс</p>
+          <strong class="balance-info-value">0 ₽</strong>
+          <span class="balance-info-equivalent">≈ 0 USDT</span>
+        </article>
+
+        <article class="balance-info-card">
+          <p class="balance-info-label">Замороженный баланс <span aria-hidden="true">❄️</span></p>
+          <strong class="balance-info-value">0 ₽</strong>
+          <span class="balance-info-equivalent">≈ 0 USDT</span>
+        </article>
+
+        <article class="balance-info-card">
+          <p class="balance-info-label">Страховой депозит</p>
+          <strong class="balance-info-value">0 USDT</strong>
+        </article>
+
+        <button type="button" class="payment-option is-active" data-act="openPaymentDetails">Перейти к оплате</button>
       </div>
       <button type="button" class="back-button" data-act="backToPayments">← Назад</button>
     </div>
