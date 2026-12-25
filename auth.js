@@ -25,7 +25,7 @@ function show(m, msg = '') {
 }
 box.addEventListener('click', e => { if (e.target.dataset.m) show(e.target.dataset.m); });
 box.addEventListener('submit', async e => {
-  e.preventEvent();
+  e.preventDefault();
   const f = Object.fromEntries(new FormData(e.target));
   const btn = e.target.querySelector('.btn');
   const out = e.target.querySelector('#authMsg');
