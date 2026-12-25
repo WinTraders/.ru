@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>NEXORA PAY — демо-платформа</title>
+<title>WIN Traders </title>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <aside>
-  <div class="logo"><i>N</i><span>NEXORA PAY</span></div>
+  <div class="logo"><i>N</i><span>Win Traders</span></div>
   <nav>
     <a href="#dashboard"><b>◈</b>Главная</a>
     <a href="#transactions"><b>⇄</b>Транзакции</a>
@@ -23,7 +23,7 @@
 
   <section id="dashboard">
     <div class="hero card">
-      <small>Общий баланс (тестовый)</small><strong id="balance"></strong>
+      <small>Общий баланс</small><strong id="balance"></strong>
       <div><a class="btn" href="#payments">Создать платёж</a> <button data-act="random">Добавить тестовую транзакцию</button></div>
     </div>
     <div class="stats" id="dashStats"></div>
@@ -46,7 +46,7 @@
       <h2>Тестовый платёж</h2>
       <label>Сумма<input name="amount" type="number" min="0.01" max="1000000" step="0.01" inputmode="decimal" required></label>
       <label>Валюта<select name="currency" id="payCur"></select></label>
-      <label>Клиент (вымышленный)<input name="customer" maxlength="40" required placeholder="Demo Store"></label>
+      <label>Клиент (вымышленный)<input name="customer" maxlength="40" required placeholder="Store"></label>
       <label>Сценарий<select name="status"><option value="random">Случайный</option><option value="success">Успешный</option><option value="pending">В обработке</option><option value="failed">Отклонённый</option></select></label>
       <button class="btn">Создать платёж</button>
     </form>
@@ -75,10 +75,10 @@
     </form>
     <div class="card">
       <h2>API (демонстрация)</h2>
-      <p>Ключ ненастоящий и никуда не отправляется.</p>
+      <p>Ваш ключ.</p>
       <input id="key" type="password" readonly aria-label="Демо-ключ">
       <p><button data-act="show">Показать / скрыть</button> <button data-act="copy">Копировать</button> <button data-act="regen">Новый ключ</button></p>
-      <p><button data-act="reset">Сбросить демо-данные</button></p>
+      <p><button data-act="reset">Сбросить данные</button></p>
     </div>
   </section>
 </main>
