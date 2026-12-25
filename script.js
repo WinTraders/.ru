@@ -84,18 +84,26 @@ function details(id){
   open(`<h2>Тестовая транзакция</h2><dl>${[['ID',esc(t.id)],['Клиент',esc(t.customer)],['Сумма',money(t.amount,t.currency)],['≈ USD',money(usd(t))],['Статус',badge(t.status)],['Дата',when(t.date)]].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`);
 }
 const period=()=>{$('#from').value=iso(Date.now()-29*DAY);$('#to').value=iso(Date.now());renderAnalytics()};
+function copyPaymentAddress(){
+  toast('Демо-версия: реальные платежи и переводы не выполняются.');
+}
 const actions={
   period,
   close:()=>$('#modal').close(),
   show:()=>{const k=$('#key');k.type=k.type==='password'?'text':'password'},
   copy:async()=>{try{await navigator.clipboard.writeText(db.key);toast('Демо-ключ скопирован')}catch(e){$('#key').type='text';$('#key').select();toast('Выделено — скопируйте вручную')}},
+  copyPaymentAddress,
+  openLovePage:()=>{location.hash='love-page'},
+  openPaymentDetails:()=>toast('Демо-версия: реальные платежи и переводы не выполняются.'),
+  backToPayments:()=>{location.hash='payments'},
+  backToLove:()=>{location.hash='love-page'},
   regen:()=>{db.key=uid('demo_key_');save();$('#key').value=db.key;toast('Новый демо-ключ создан')},
   reset:()=>open('<h2>Сбросить демо-данные?</h2><p>Транзакции и настройки в этом браузере будут очищены.</p><p><button data-act="doReset">Да, сбросить</button></p>'),
   doReset:()=>{db=fresh();save();fillSettings();render();$('#modal').close();toast('Данные очищены')}
 };
 document.addEventListener('click',e=>{
   const a=e.target.closest('[data-act]'),row=e.target.closest('tr[data-id]');
-  if(a)actions[a.dataset.act]();
+  if(a&&actions[a.dataset.act])actions[a.dataset.act]();
   else if(row)details(row.dataset.id);
   else if(e.target.dataset.tip)toast(e.target.dataset.tip);
 });
@@ -115,11 +123,12 @@ $('#setForm').addEventListener('submit',e=>{
 
 function route(){
   let id=location.hash.slice(1);
+  const isLovePage=id==='love-page';
   const link=document.querySelector(`nav a[href="#${CSS.escape(id)}"]`);
-  if(!link)id='dashboard';
+  if(!link&&!isLovePage)id='dashboard';
   document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));
-  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+id));
-  $('#title').textContent=id==='dashboard'?db.set.company:document.querySelector(`nav a[href="#${id}"]`).lastChild.textContent;
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+(isLovePage?'payments':id)));
+  $('#title').textContent=isLovePage?'Люблю вас':id==='dashboard'?db.set.company:document.querySelector(`nav a[href="#${id}"]`).lastChild.textContent;
   scrollTo(0,0);
 }
 for(const c of Object.keys(RATES)){$('#fc').add(new Option(c))}
