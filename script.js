@@ -18,11 +18,12 @@ function makeTx(o={}){
   return {id:uid('test_'),currency,customer:pick(CLIENTS),status:randStatus(),date:Date.now(),amount:Math.round((20+Math.random()*900)/RATES[currency]*100)/100,...o};
 }
 function fresh(){
-  return {tx:[],set:{name:'',email:'',company:'Win Traders',nOk:true,nFail:true},key:uid('demo_key_')};
+  return {tx:[],set:{name:'',email:'',company:'Win Traders',nOk:true,nFail:true},key:uid('')};
 }
 let db;
 try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!db||!Array.isArray(db.tx)||!db.set)db=fresh();
+if(typeof db.key!=='string'||db.key.startsWith('demo_key_'))db.key=uid('');
 if(db.set.company==='NEXORA PAY'||db.set.company==='Nexora Pay')db.set.company='Win Traders';
 function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){toast('Браузер не разрешил сохранить данные')}}
 function toast(text){
@@ -87,7 +88,8 @@ const actions={
   period,
   close:()=>$('#modal').close(),
   show:()=>{const k=$('#key');k.type=k.type==='password'?'text':'password'},
-  copy:async()=>{try{await navigator.clipboard.writeText(db.key);toast('Демо-ключ скопирован')}catch(e){$('#key').type='text';$('#key').select();toast('Выделено — скопируйте вручную')}},
+  regen:()=>{db.key=uid('');save();$('#key').value=db.key;toast('Новый ключ создан')},
+  copy:async()=>{try{await navigator.clipboard.writeText(db.key);toast('Ключ скопирован')}catch(e){$('#key').type='text';$('#key').select();toast('Выделено — скопируйте вручную')}},
   copyPaymentAddress,
   openLovePage:()=>{location.hash='love-page'},
   openPaymentDetails:()=>{location.hash='payment-details'},
