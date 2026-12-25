@@ -21,12 +21,130 @@
 <main>
   <header><h1 id="title"></h1><span class="badge pending">Sandbox · деньги не списываются</span></header>
   <section id="dashboard">
-    <div class="hero card">
-      <small>Общий баланс (тестовый)</small><strong id="balance"></strong>
+
+  <!-- Основной баланс -->
+  <div class="hero card">
+    <small>Общий баланс (тестовый)</small>
+    <strong id="balance"></strong>
+  </div>
+
+  <!-- Статистика -->
+  <div class="stats" id="dashStats"></div>
+
+  <!-- Процентные ставки -->
+  <div class="dashboard-info-card">
+    <div class="dashboard-card-heading">
+      <span class="dashboard-icon">%</span>
+      <h2>Процентная ставка</h2>
     </div>
-    <div class="stats" id="dashStats"></div>
-    <div class="card"><h2>Оборот за 14 дней, USD</h2><div class="chart" id="dashChart"></div></div>
-    <div class="card"><h2>Последние транзакции</h2><div class="scroll" id="recent"></div></div>
+
+    <div class="rate-table-wrap">
+      <table class="rate-table">
+        <thead>
+          <tr>
+            <th>Лимиты</th>
+            <th>Платежи</th>
+            <th>Выплаты</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>100 – 999 ₽</td>
+            <td class="rate-payment">24 %</td>
+            <td class="rate-payout">5 %</td>
+          </tr>
+
+          <tr>
+            <td>1 000 – 4 999 ₽</td>
+            <td class="rate-payment">14 %</td>
+            <td class="rate-payout">3 %</td>
+          </tr>
+
+          <tr>
+            <td>5 000 – 9 999 ₽</td>
+            <td class="rate-payment">12.5 %</td>
+            <td class="rate-payout">2 %</td>
+          </tr>
+
+          <tr>
+            <td>10 000 – 19 999 ₽</td>
+            <td class="rate-payment">12 %</td>
+            <td class="rate-payout">1.5 %</td>
+          </tr>
+
+          <tr>
+            <td>20 000 – 300 000 ₽</td>
+            <td class="rate-payment">10 %</td>
+            <td class="rate-payout">1.5 %</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Объём трафика -->
+  <div class="dashboard-info-card traffic-card">
+
+    <div class="dashboard-card-heading">
+      <span class="dashboard-icon traffic-icon">⌁</span>
+      <h2>Объём трафика</h2>
+    </div>
+
+    <div class="traffic-grid">
+
+      <div class="traffic-item">
+        <span>100-999</span>
+        <div class="traffic-track">
+          <div class="traffic-fill traffic-red" style="width:65%"></div>
+        </div>
+      </div>
+
+      <div class="traffic-item">
+        <span>1K-5K</span>
+        <div class="traffic-track">
+          <div class="traffic-fill traffic-red" style="width:100%"></div>
+        </div>
+      </div>
+
+      <div class="traffic-item">
+        <span>5K-10K</span>
+        <div class="traffic-track">
+          <div class="traffic-fill traffic-red" style="width:100%"></div>
+        </div>
+      </div>
+
+      <div class="traffic-item">
+        <span>10K-20K</span>
+        <div class="traffic-track">
+          <div class="traffic-fill traffic-red" style="width:100%"></div>
+        </div>
+      </div>
+
+      <div class="traffic-item">
+        <span>20K+</span>
+        <div class="traffic-track">
+          <div class="traffic-fill traffic-orange" style="width:48%"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- График транзакций -->
+  <div class="card">
+    <h2>Оборот за 14 дней, USD</h2>
+    <div class="chart" id="dashChart"></div>
+  </div>
+
+  <!-- Последние транзакции -->
+  <div class="card">
+    <h2>Последние транзакции</h2>
+    <div class="scroll" id="recent"></div>
+  </div>
+
+</section>
+
   </section>
   <section id="transactions">
     <div class="filters">
