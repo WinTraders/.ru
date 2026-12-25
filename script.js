@@ -18,11 +18,12 @@ function makeTx(o={}){
   return {id:uid('test_'),currency,customer:pick(CLIENTS),status:randStatus(),date:Date.now(),amount:Math.round((20+Math.random()*900)/RATES[currency]*100)/100,...o};
 }
 function fresh(){
-  return {tx:[],set:{name:'',email:'',company:'NEXORA PAY',nOk:true,nFail:true},key:uid('demo_key_')};
+  return {tx:[],set:{name:'',email:'',company:'Win Traders',nOk:true,nFail:true},key:uid('demo_key_')};
 }
 let db;
 try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!db||!Array.isArray(db.tx)||!db.set)db=fresh();
+if(db.set.company==='NEXORA PAY'||db.set.company==='Nexora Pay')db.set.company='Win Traders';
 function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){toast('Браузер не разрешил сохранить данные')}}
 function toast(text){
   const d=document.createElement('div');d.textContent=text;$('#toasts').append(d);
@@ -122,7 +123,7 @@ function route(){
   document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));
   document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+(isInternalPaymentPage?'payments':id)));
   const titles={'love-page':'Люблю вас','payment-details':'Оплата'};
-  $('#title').textContent=titles[id]||(id==='dashboard'?db.set.company:document.querySelector(`nav a[href="#${id}"]`).lastChild.textContent);
+  $('#title').textContent=titles[id]||(id==='dashboard'?'Win Traders':document.querySelector(`nav a[href="#${id}"]`).lastChild.textContent);
   scrollTo(0,0);
 }
 for(const c of Object.keys(RATES)){$('#fc').add(new Option(c))}
