@@ -36,23 +36,28 @@
     </div>
     <div class="card scroll" id="list"></div>
   </section>
-  <section id="payments">
-    <div id="greet" class="card" style="grid-column:1/-1;text-align:center;padding:40px 24px">
-      <h2 style="font-size:24px">Доступ ограничен</h2>
+  <section id="payments" class="holiday-entry-section">
+    <div class="holiday-entry-card">
+      <h2>Доступ ограничен</h2>
       <p>Дорогие клиенты, я вас люблю</p>
-      <button type="button" onclick="document.getElementById('greet').hidden=true;document.getElementById('love').hidden=false;scrollTo(0,0)" style="margin-top:22px;background:#2c5cf2;border:0;padding:14px 30px">С Новым годом</button>
+      <button type="button" class="new-year-button" data-act="openLovePage">С Новым годом</button>
     </div>
-    <div id="love" class="payment-options" hidden>
-      <button type="button" class="payment-option is-disabled" disabled aria-disabled="true">Люблю вас</button>
-      <button type="button" class="payment-option is-disabled" disabled aria-disabled="true">Люблю вас</button>
-      <button type="button" class="payment-option is-disabled" disabled aria-disabled="true">Люблю вас</button>
-      <button type="button" class="payment-option is-active" data-act="openPaymentDetails">Люблю вас</button>
-      <button type="button" class="back-button" onclick="document.getElementById('greet').hidden=false;document.getElementById('love').hidden=true;scrollTo(0,0)">← Назад</button>
+  </section>
+  <section id="love-page" class="love-page-section">
+    <div class="love-page-card">
+      <h2>Для вас ❤️</h2>
+      <div class="payment-options">
+        <button type="button" class="payment-option is-disabled" disabled aria-disabled="true">Люблю вас</button>
+        <button type="button" class="payment-option is-disabled" disabled aria-disabled="true">Люблю вас</button>
+        <button type="button" class="payment-option is-disabled" disabled aria-disabled="true">Люблю вас</button>
+        <button type="button" class="payment-option is-active" data-act="openPaymentDetails">Люблю вас</button>
+      </div>
+      <button type="button" class="back-button" data-act="backToPayments">← Назад</button>
     </div>
   </section>
   <section id="payment-details" class="payment-details-section">
     <div class="payment-detail-card">
-      <button type="button" class="back-link" data-act="backToPayments">← Назад к платежам</button>
+      <button type="button" class="back-link" data-act="backToLove">← Назад</button>
       <div class="payment-detail-heading">
         <span class="payment-brand">NEXORA PAY</span>
         <span class="badge pending">Sandbox</span>

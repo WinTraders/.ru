@@ -90,3 +90,51 @@ main{margin:0;padding:calc(16px + env(safe-area-inset-top)) 14px 100px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 input[type=date]{-webkit-appearance:none;appearance:none;min-height:46px;max-width:100%}
+
+
+/* Holiday flow: three internal screens */
+#payments.on,
+#love-page.on,
+#payment-details.on {
+  display: grid;
+  grid-template-columns: minmax(0, 620px);
+  justify-content: center;
+  align-content: start;
+}
+.holiday-entry-card,
+.love-page-card {
+  width: 100%;
+  padding: clamp(26px, 5vw, 48px) clamp(18px, 4vw, 34px);
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--panel);
+}
+.holiday-entry-card h2,
+.love-page-card h2 {
+  font-size: clamp(23px, 4vw, 30px);
+  margin-bottom: 12px;
+}
+.holiday-entry-card p { margin-bottom: 26px; }
+.new-year-button {
+  min-width: min(100%, 260px);
+  padding: 16px 28px;
+  border: 0;
+  border-radius: 13px;
+  background: #2f5df2;
+  color: #fff;
+  font-size: 18px;
+}
+.new-year-button:hover { filter: brightness(1.1); border: 0; }
+.love-page-card .payment-options {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin: 24px 0 20px;
+}
+.love-page-card .payment-option {
+  min-height: 118px;
+  font-size: clamp(22px, 4vw, 30px);
+}
+.love-page-card .back-button { margin-top: 2px; }
+#payment-details.on { grid-template-columns: minmax(0, 560px); }
