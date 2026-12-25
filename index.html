@@ -24,27 +24,8 @@
   <section id="dashboard">
     <div class="hero card">
       <small>Общий баланс (тестовый)</small><strong id="balance"></strong>
-    </div>
+          </div>
     <div class="stats" id="dashStats"></div>
-
-    <div class="dashboard-reference-grid">
-      <article class="card dashboard-reference-card">
-        <h2>Процентная ставка</h2>
-        <img
-          src="commission-rates.jpg"
-          alt="Таблица процентных ставок: лимиты, платежи и выплаты"
-          loading="lazy"
-        >
-      </article>
-      <article class="card dashboard-reference-card">
-        <h2>Объём трафика</h2>
-        <img
-          src="traffic-volume.jpg"
-          alt="Распределение объёма трафика по диапазонам"
-          loading="lazy"
-        >
-      </article>
-    </div>
     <div class="card"><h2>Оборот за 14 дней, USD</h2><div class="chart" id="dashChart"></div></div>
     <div class="card"><h2>Последние транзакции</h2><div class="scroll" id="recent"></div></div>
   </section>
@@ -59,10 +40,19 @@
   </section>
 
   <section id="payments">
-    <div class="card" style="grid-column:1/-1;text-align:center;padding:40px 24px">
+    <div id="greet" class="card" style="grid-column:1/-1;text-align:center;padding:40px 24px">
       <h2 style="font-size:24px">Доступ ограничен</h2>
-      <p>Раздел недоступен в демо-версии. Не отправляйте деньги — реальные платежи не обрабатываются.</p>
-      <button type="button" onclick="toast('С Новым годом!')" style="margin-top:22px;background:#2c5cf2;border:0;padding:14px 30px">С Новым годом</button>
+      <p>Дорогие клиенты, я вас люблю</p>
+      <button type="button" onclick="document.getElementById('greet').hidden=true;document.getElementById('love').hidden=false;scrollTo(0,0)" style="margin-top:22px;background:#2c5cf2;border:0;padding:14px 30px">С Новым годом</button>
+    </div>
+    <div id="love" hidden style="grid-column:1/-1">
+      <div style="display:grid;gap:14px">
+        <button type="button" class="btn" style="padding:34px;font-size:22px" onclick="toast('Люблю вас ❤️')">Люблю вас</button>
+        <button type="button" class="btn" style="padding:34px;font-size:22px" onclick="toast('Люблю вас ❤️')">Люблю вас</button>
+        <button type="button" class="btn" style="padding:34px;font-size:22px" onclick="toast('Люблю вас ❤️')">Люблю вас</button>
+        <button type="button" class="btn" style="padding:34px;font-size:22px" onclick="toast('Люблю вас ❤️')">Люблю вас</button>
+        <button type="button" onclick="document.getElementById('greet').hidden=false;document.getElementById('love').hidden=true;scrollTo(0,0)">← Назад</button>
+      </div>
     </div>
   </section>
 
