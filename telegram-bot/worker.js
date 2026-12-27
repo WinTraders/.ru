@@ -1,3 +1,4 @@
+// Win Traders Worker — deployment trigger
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
