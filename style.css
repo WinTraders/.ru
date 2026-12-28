@@ -329,12 +329,12 @@ input[type=date]{-webkit-appearance:none;appearance:none;min-height:46px;max-wid
 
   .rate-table th,
   .rate-table td {
-    padding: 13px 3px;
-    font-size: 13px;
+    padding: 10px 2px;
+    font-size: 12px;
   }
 
   .rate-table th {
-    font-size: 13px;
+    font-size: 12px;
   }
 
   .traffic-grid {
