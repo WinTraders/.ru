@@ -199,7 +199,8 @@ input[type=date]{-webkit-appearance:none;appearance:none;min-height:46px;max-wid
 
 .rate-table {
   width: 100%;
-  min-width: 470px;
+  min-width: 0;
+  table-layout: fixed;
   border-collapse: collapse;
 }
 
@@ -322,12 +323,18 @@ input[type=date]{-webkit-appearance:none;appearance:none;min-height:46px;max-wid
   }
 
   .rate-table {
-    min-width: 450px;
+    min-width: 0;
+    table-layout: fixed;
   }
 
   .rate-table th,
   .rate-table td {
-    padding: 13px 7px;
+    padding: 13px 3px;
+    font-size: 13px;
+  }
+
+  .rate-table th {
+    font-size: 13px;
   }
 
   .traffic-grid {
