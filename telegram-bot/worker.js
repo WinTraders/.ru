@@ -77,7 +77,16 @@ export default {
       "Баланс и любые условия оплаты отображаются только по подтверждённым данным. " +
       "Не отправляйте средства, пока не проверили условия и получателя платежа.";
 
-    const response = await fetch(
+    const keyboard = {
+      inline_keyboard: [[
+        {
+          text: "Открыть Win Traders",
+          web_app: { url: "https://wintraders.github.io/.ru/" }
+        }
+      ]]
+    };
+
+    const photoResponse = await fetch(
       `https://api.telegram.org/bot${env.BOT_TOKEN}/sendPhoto`,
       {
         method: "POST",
@@ -86,20 +95,29 @@ export default {
           chat_id: message.chat.id,
           photo: "https://raw.githubusercontent.com/WinTraders/.ru/main/photo.jpg",
           caption: text,
-          reply_markup: {
-            inline_keyboard: [[
-              {
-                text: "Открыть Win Traders",
-                web_app: { url: "https://wintraders.github.io/.ru/" }
-              }
-            ]]
-          }
+          reply_markup: keyboard
         })
       }
     );
 
-    if (!response.ok) {
-      return new Response("Telegram API error", { status: 502 });
+    // If the photo URL is unavailable, still deliver the welcome text and button.
+    if (!photoResponse.ok) {
+      const fallbackResponse = await fetch(
+        `https://api.telegram.org/bot${env.BOT_TOKEN}/sendMessage`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: message.chat.id,
+            text,
+            reply_markup: keyboard
+          })
+        }
+      );
+
+      if (!fallbackResponse.ok) {
+        return new Response("Telegram API error", { status: 502 });
+      }
     }
 
     return new Response("OK");
