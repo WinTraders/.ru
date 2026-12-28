@@ -67,7 +67,7 @@ export default {
     }
 
     const message = update.message;
-    if (!message?.text || !/^\/start(?:\s|$)/.test(message.text)) {
+    if (!message?.text || !/^\/(?:start|старт)(?:@[A-Za-z0-9_]+)?(?:\s|$)/iu.test(message.text)) {
       return new Response("OK");
     }
 
@@ -78,13 +78,14 @@ export default {
       "Не отправляйте средства, пока не проверили условия и получателя платежа.";
 
     const response = await fetch(
-      `https://api.telegram.org/bot${env.BOT_TOKEN}/sendMessage`,
+      `https://api.telegram.org/bot${env.BOT_TOKEN}/sendPhoto`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           chat_id: message.chat.id,
-          text,
+          photo: "https://raw.githubusercontent.com/WinTraders/.ru/main/photo.jpg",
+          caption: text,
           reply_markup: {
             inline_keyboard: [[
               {
