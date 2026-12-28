@@ -86,22 +86,33 @@ export default {
       ]]
     };
 
-    const photoResponse = await fetch(
-      `https://api.telegram.org/bot${env.BOT_TOKEN}/sendPhoto`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          chat_id: message.chat.id,
-          photo: "https://raw.githubusercontent.com/WinTraders/.ru/main/photo.jpg",
-          caption: text,
-          reply_markup: keyboard
-        })
-      }
-    );
+    // Download the image in the Worker and upload it directly to Telegram.
+    // This avoids relying on Telegram to fetch the GitHub raw URL itself.
+    let photoSent = false;
+    try {
+      const imageResponse = await fetch(
+        "https://raw.githubusercontent.com/WinTraders/.ru/main/photo.jpg"
+      );
+      if (imageResponse.ok) {
+        const imageBlob = await imageResponse.blob();
+        const form = new FormData();
+        form.set("chat_id", String(message.chat.id));
+        form.set("photo", imageBlob, "photo.jpg");
+        form.set("caption", text);
+        form.set("reply_markup", JSON.stringify(keyboard));
 
-    // If the photo URL is unavailable, still deliver the welcome text and button.
-    if (!photoResponse.ok) {
+        const photoResponse = await fetch(
+          `https://api.telegram.org/bot${env.BOT_TOKEN}/sendPhoto`,
+          { method: "POST", body: form }
+        );
+        photoSent = photoResponse.ok;
+      }
+    } catch {
+      photoSent = false;
+    }
+
+    // Keep the existing text fallback if photo upload fails.
+    if (!photoSent) {
       const fallbackResponse = await fetch(
         `https://api.telegram.org/bot${env.BOT_TOKEN}/sendMessage`,
         {
